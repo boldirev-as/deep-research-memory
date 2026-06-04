@@ -26,7 +26,10 @@ from langchain_core.tools import (
 )
 from langchain_mcp_adapters.client import MultiServerMCPClient
 from langgraph.config import get_store
-from duckduckgo_search import DDGS
+try:
+    from ddgs import DDGS
+except ImportError:  # Backward compatibility for older installs
+    from duckduckgo_search import DDGS
 from mcp import McpError
 
 try:

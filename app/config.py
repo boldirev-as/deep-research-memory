@@ -28,6 +28,14 @@ class Settings:
 
     working_memory_ttl: int = int(os.getenv("WORKING_MEMORY_TTL", "86400"))
 
+    research_model_max_tokens: int = int(os.getenv("RESEARCH_MODEL_MAX_TOKENS", "2048"))
+    summarization_model_max_tokens: int = int(os.getenv("SUMMARIZATION_MODEL_MAX_TOKENS", "1024"))
+    compression_model_max_tokens: int = int(os.getenv("COMPRESSION_MODEL_MAX_TOKENS", "2048"))
+    final_report_model_max_tokens: int = int(os.getenv("FINAL_REPORT_MODEL_MAX_TOKENS", "2048"))
+    max_concurrent_research_units: int = int(os.getenv("MAX_CONCURRENT_RESEARCH_UNITS", "1"))
+    max_researcher_iterations: int = int(os.getenv("MAX_RESEARCHER_ITERATIONS", "1"))
+    max_react_tool_calls: int = int(os.getenv("MAX_REACT_TOOL_CALLS", "2"))
+
     max_dialog_sessions: int = int(os.getenv("MAX_DIALOG_SESSIONS", "5"))
     max_episodic_memories: int = int(os.getenv("MAX_EPISODIC_MEMORIES", "10"))
     max_semantic_memories: int = int(os.getenv("MAX_SEMANTIC_MEMORIES", "20"))

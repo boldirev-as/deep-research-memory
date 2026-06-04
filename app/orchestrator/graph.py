@@ -42,7 +42,7 @@ class OrchestratorState(TypedDict):
 
 def _model():
     settings = get_settings()
-    kwargs = {"api_key": settings.openai_api_key}
+    kwargs = {"api_key": settings.openai_api_key, "max_tokens": settings.summarization_model_max_tokens}
     if settings.openai_base_url:
         kwargs["base_url"] = settings.openai_base_url
     return init_chat_model(settings.summarization_model, **kwargs)

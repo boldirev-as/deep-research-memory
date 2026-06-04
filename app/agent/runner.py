@@ -24,14 +24,18 @@ def build_runnable_config() -> RunnableConfig:
     settings = get_settings()
     configurable = Configuration(
         allow_clarification=False,
-        max_concurrent_research_units=2,
+        max_concurrent_research_units=settings.max_concurrent_research_units,
         search_api=SearchAPI.DUCKDUCKGO,
         research_model=settings.research_model,
         summarization_model=settings.summarization_model,
         compression_model=settings.compression_model,
         final_report_model=settings.final_report_model,
-        max_researcher_iterations=3,
-        max_react_tool_calls=5,
+        research_model_max_tokens=settings.research_model_max_tokens,
+        summarization_model_max_tokens=settings.summarization_model_max_tokens,
+        compression_model_max_tokens=settings.compression_model_max_tokens,
+        final_report_model_max_tokens=settings.final_report_model_max_tokens,
+        max_researcher_iterations=settings.max_researcher_iterations,
+        max_react_tool_calls=settings.max_react_tool_calls,
     )
     return {"configurable": configurable.model_dump()}
 
